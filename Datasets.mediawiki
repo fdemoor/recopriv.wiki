@@ -1,0 +1,8 @@
+Datsets accepted by recopriv are traces of recommendation systems containing at least user IDs, item IDs, and rating values.
+
+They must be in CSV format and follow Mahout's FileDataModel expected structure (see <code>org/apache/mahout/cf/taste/impl/model/file/FileDataModel.html</code> in Mahout 0.9's API documentation).
+
+== Download ==
+For convenience, we host some ready-to-use datasets.
+
+They are included with the source code.
