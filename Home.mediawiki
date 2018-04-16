@@ -1,0 +1,22 @@
+== Recommendation Privacy Research ==
+
+Recopriv is a recommendation system simulator based on Apache Mahout 0.9 and aimed at researching privacy matters.
+
+=== Requirements ===
+==== Mandatory ====
+* Java Developement Kit 7+
+
+==== Recommended ====
+* Bash-compatible shell (for simulation launcher and result processing scripts)
+==== Optional ====
+* Maven (to recompile arault-mahout)
+
+=== Documentation ===
+* [[Overview of recopriv]]
+* [[Output files]]
+* [[Parameters]]
+* [[Datasets]]
+
+=== Tutorials ===
+* [[Quickstart]]
+
