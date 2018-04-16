@@ -1,0 +1,24 @@
+Basically, what recopriv does is:
+#Load a dataset from a file
+#Simulate recommending some items and/or simulate a Sybil attack, depending on the specified parameters, with users whose profile is all (or a subset of) the corresponding ratings in the dataset
+#Measure and log some numbers depending on what was simulated.
+
+==Code structure==
+Recopriv follows roughly Mahout's abstractions for collaborative filtering:
+*DataModel objects to manipulate user-item ratings.
+*UserSimilarity objects (tied to a DataModel object) to compute similarity values between pairs of users from the DataModel.
+*Recommender objects (tied to a DataModel object, a UserSimilarity object, and a UserNeighborhood object) to produce recommendations for any user from the DataModel, based on the UserNeighborhood.
+*DataModelBuilder and RecommenderBuilder objects to generate different DataModel/Recommender objects, e.g. to update a DataModel and use it in a new Recommender object.
+*Evaluator objects (usually tied to at least a DataModelBuilder object and a RecommenderBuilder object) to simulate and measure some aspects of the simulated system, e.g. compute the MAE value of a type of recommender, or measure the yield of a Sybil attack.
+
+All classes of recopriv are part of the recoPrivResearch Java packge. The main class is EvaluateRecommender.
+
+==Available evaluations==
+===Quality of recommendation===
+*[[https://en.wikipedia.org/wiki/Mean_absolute_error Mean Absolute Error (MAE)]] implemented with Mahout's (original) class. See org.apache.mahout.cf.taste.impl.eval.verageAbsoluteDifferenceRecommenderEvaluator.java.
+*[[https://en.wikipedia.org/wiki/Root_mean_square_deviation Root-Mean-Square Error (RMSE)]] implemented with Mahout's (original) class. See org.apache.mahout.cf.taste.impl.eval.RMSRecommenderEvaluator.java.
+*Precision, Recall, F-score, NDCG, and other information retrieval statistics implemented with Mahout's (original) class. See org.apache.mahout.cf.taste.impl.eval.GenericRecommenderIRStatsEvaluator.java.
+
+===Privacy===
+*Sybil attack with auxiliary information. See recoPrivResearch.attackEvaluator.NearestNeighborSybilAttackEvaluator.java.
+**This attack required some modifications of Mahout. See arault-mahout.
