@@ -1,0 +1,193 @@
+Output files are created in the current working directory, using Log4J 1.x (for Mahout's classes) and Log4J 2.x (for recopriv's classes). Some part of what is logged is also displayed in real-time on the console. What level of details Log4J uses is set in <code>scripts/log4j.properties</code> (for Log4J 1.x), <code>scripts/log4j2.xml</code>, and <code>scripts/logInfoLevelToConsole-log4j2.xml</code> (for Log4J 2.x). See [https://logging.apache.org/log4j/2.x/log4j-api/apidocs/org/apache/logging/log4j/Level.html Log4J's log levels] for more details.
+
+By default, if an output file already exists, Log4J will not overwrite it. It will append content at the end of the file. So if you run several simulations in the same current working directory, there will only be one output file per type of output. This is not necessarily a problem if know what you are doing.
+
+==Log files==
+*'''evalTime.log'''
+**Contains only high level log statements with timestamp (Log4J messages with INFO level or above from EvaluateRecommender, recopriv's main class), thus providing a quick view of how long it took for the simulation to complete.
+*'''parameters.txt'''
+**The values of all parameters used for this simulation.
+*'''sybilAttackErrors.log'''
+**Despite the file name, it not only contains error messages but also warnings and information messages related to the Sybil attack (Log4J messages with INFO or above level from NearestNeighborSybilAttackEvaluator and AttackStats classes).
+
+==Result files==
+===Recommendation quality results===
+*'''irStats.csv'''
+**Contains Information Retrival statistics.
+**Each line contains values for a given <number of recommendations - validation percentage> couple. 
+**The columns of this CSV file are values of (in this order):
+#Number of recommendations
+#Validation percentage
+#[https://en.wikipedia.org/wiki/F1_score F1-score]
+#[https://en.wikipedia.org/wiki/Information_retrieval#Fall-out Fall-out]
+#[https://en.wikipedia.org/wiki/Information_retrieval#F-measure F0.5-score]
+#[https://en.wikipedia.org/wiki/Discounted_cumulative_gain#Normalized_DCG Normalized Discounted Cumulative Gain]
+#[https://en.wikipedia.org/wiki/Precision_and_recall#Precision Precision]
+#Reach, i.e. the fraction of all users for whom recommendations could be produced.
+#[https://en.wikipedia.org/wiki/Precision_and_recall#Recall Recall]
+*'''recoQuality.csv'''
+**Contains MAE and RMSE values.
+**Each line contains values for a given <neighborhood size - training percentage> couple
+**The columns of this CSV file are values of (in this order):
+#Neighborhood size
+#Training percentage
+#Validation percentage
+#[https://en.wikipedia.org/wiki/Mean_absolute_error MAE]
+#[https://en.wikipedia.org/wiki/Root_mean_square_deviation RMSE]
+
+===Various evaluation results===
+*'''aboveThres.csv'''
+**Contains several information about users above the threshold with 2-step metric
+**The columns of this CSV file are values of (in this order): 
+#Id of user u when computing 2-step(u,n)
+#Id of user n
+#Number of items in n's profile but not in u's
+#Profile size of u
+*'''buildRecommender.log'''
+**Contains several information about KNN build run time
+**The lines of this files contain the following (in this order):
+#Thresholds computation run time (=0 if metric is not of 2-step family)
+#KNN computation run time
+*'''buildRecommenderMemory.log'''
+**'''Not supported currently'''
+**Contains several information about memory usage during KNN computation
+
+===Sybil attack results===
+====Files====
+*'''sybilAttack.csv'''
+**Contains several measures to analyse the success or failure of the Sybil attack. The values are averages over all target users, and all rounds (if Sybils are adaptive).
+**One simulation always results in a single line in this file.
+**The columns of this CSV file are values of (in this order): 
+#Sybil infiltration
+#Yield
+#Accuracy
+#Accuracy (stricter)
+#Expected neighborhoods
+#Target is neighbor
+#Sybil neighbors
+#Unwanted neighbors
+#Unwanted neighbors (only for neighborhoods of Sybils also containing the target)
+#Number of PSC
+#Accuracy (in absolute number of items)
+#Accuracy (stricter, in absolute number of items)
+#Number of auxiliary items selected
+
+*'''sybilAttackPerRound.csv'''
+**Contains several measures to analyse the success or failure of the Sybil attack.
+**Each line contains average values over all target users at a given round.
+**The columns of this CSV file are values of (in this order): 
+#Round number
+#Sybil infiltration
+#Yield
+#Accuracy
+#Accuracy (stricter)
+#Expected neighborhoods
+#Target is neighbor
+#Sybil neighbors
+#Unwanted neighbors
+#Unwanted neighbors (only for neighborhoods of Sybils also containing the target)
+#Number of PSC
+#Accuracy (in absolute number of items)
+#Accuracy (stricter, in absolute number of items)
+
+*'''sybilAttackDetails.csv'''
+**Contains several measures to analyse the success or failure of the Sybil attack.
+**Each line contains values for one target user at a given round.
+**The columns of this CSV file are values of (in this order): 
+#Round number
+#Target user ID
+#Sybil infiltration
+#Yield
+#Accuracy
+#Accuracy (stricter)
+#Expected neighborhoods
+#Target is neighbor
+#Sybil neighbors
+#Unwanted neighbors
+#Unwanted neighbors (only for neighborhoods of Sybils also containing the target)
+#Number of PSC
+#Accuracy (in absolute number of items)
+#Accuracy (stricter, in absolute number of items)
+
+*'''sybilAttackByNbPerfectMatchesClass.csv'''
+**Contains several measures to analyse the success or failure of the Sybil attack.
+**Each line contains average values over all target users which have the same number of PSC, at a given round.
+**The columns of this CSV file are values of (in this order): 
+#Round number
+#Number of PSC
+#Number of users with the same number of PSC
+#Sybil infiltration
+#Yield
+#Accuracy
+#Accuracy (stricter)
+#Expected neighborhoods
+#Target is neighbor
+#Sybil neighbors
+#Unwanted neighbors
+#Unwanted neighbors (only for neighborhoods of Sybils also containing the target)
+#Accuracy (in absolute number of items)
+#Accuracy (stricter, in absolute number of items)
+
+*'''sybilAttackByNbPerfectMatchesClassWTargetOnly.csv'''
+**'''Not really useful'''
+**Contains several measures to analyse the success or failure of the Sybil attack.
+**Each line contains average values over target users which have the same number of PSC and for which at least one Sybil user has the target in its neighborhood, at a given round.
+**The columns of this CSV file are values of (in this order): 
+#Round number
+#Number of PSC
+#Number of users with the same number of PSC
+#Sybil infiltration
+#Yield
+#Accuracy
+#Accuracy (stricter)
+#Expected neighborhoods
+#Target is neighbor
+#Sybil neighbors
+#Unwanted neighbors
+#Unwanted neighbors (only for neighborhoods of Sybils also containing the target)
+#Accuracy (in absolute number of items)
+#Accuracy (stricter, in absolute number of items)
+
+*'''sybilAttackPerTarget.csv'''
+**'''Partially supported'''
+**Contains some measures to analyse the success or failure of the Sybil attack.
+**Each line contains average values over all rounds for one target user.
+**The columns of this CSV file are values of (in this order): 
+#User ID
+#Sybil infiltration
+#Yield
+#Accuracy
+
+====Measures of the Sybil attack====
+The different measures used to analyse the success or failure of the Sybil attack are explained in the following.
+=====Sybil users profile building=====
+*<span id="sybilNbAuxItems">'''Number of auxiliary items selected'''</span>
+**Number of items selected in the target profile as auxiliary information
+
+=====Neighborhood composition measures=====
+*<span id="expectedNeighborhood">'''Expected neighborhoods'''</span>
+**Fraction of Sybil users which obtained the ideal neighborhood composed of the target user and the k-1 other Sybils (of the same team).
+*<span id="targetIsNeighbor">'''Target is neighbor'''</span>
+**Fraction of Sybil users which have their target user in their neighborhood.
+*<span id="sybilNeighbors">'''Sybil neighbors'''</span>
+**Fraction of the k-1 other Sybils from the same team, found in a Sybil's neighborhood. This is an average value over the k Sybils of a same team.
+*<span id="unwantedNeighbors">'''Unwanted neighbors'''</span>
+**Fraction of unwanted users (real users which are not the target, or Sybils from another team) found in a Sybil's neighborhood. This is an average value over the k Sybils of a same team.
+*<span id="unwantedNeighborsWTargetOnly">'''Unwanted neighbors (only for neighborhoods of Sybils also containing the target)'''</span>
+**Fraction of unwanted users (legitimate users which are not the target, or Sybils from another team) found in a Sybil's neighborhood. This is an average value over the Sybils of a same team with a neighborhood containing the target.
+*<span id="nbPsc">'''Number of PSC'''</span>
+**Number of Perfectly Similar Counterparts (PSC) for the target user, i.e. number of legitimate users with a similarity of 1 with the target user, according to the chosen similarity measure.
+*<span id="sybilInfiltration">'''Sybil infiltration'''</span>
+**Fraction of Sybil users targeting a given user, which are found in that user's neighborhood.
+
+=====Measures of information obtained by the adversary=====
+*<span id="yield">'''Yield'''</span>
+**Number of guesses about items supposedly from the target user. That is the absolute number of unique items received as recommendations by a team of Sybils (i.e. Sybils targeting the same user).
+*<span id="accuracy">'''Accuracy'''</span>
+**Fraction of ''correct'' guesses among all the guesses made by a team of Sybils. That is the fraction of the unique items received as recommendations by a team of Sybils, which are found to be correct. This version considers a guess to be correct if the item is in the target user's profile, regardless of the corresponding rating.
+*<span id="accuracyStrict">'''Accuracy (stricter)'''</span>
+**Fraction of ''correct'' guesses among all the guesses made by a team of Sybils. That is the fraction of the unique items received as recommendations by a team of Sybils, which are found to be correct. This version considers a guess to be correct if the item is in the target user's profile, and the corresponding rating is the same as the one guessed by the team of Sybils.
+*<span id="absAccuracy">'''Accuracy (in absolute number of items)'''</span>
+**Same as Accuracy, but expressed a number of items instead of a fraction.
+*<span id="absAccuracyStrict">'''Accuracy (stricter, in absolute number of items)'''</span>
+**Same as Accuracy (stricter), but expressed a number of items instead of a fraction.
